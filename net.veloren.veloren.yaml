@@ -1,14 +1,12 @@
 app-id: net.veloren.veloren
 runtime: org.freedesktop.Platform
-runtime-version: '25.08'
+runtime-version: '26.08'
 sdk: org.freedesktop.Sdk
 command: veloren-voxygen
 finish-args:
-  # For Flatpak 1.14.x backwards compatibility
-  - --device=all
-  # Switch to these once the oldest supported Flatpak is >=1.15.6
-  #- --device=dri
-  #- --device=input
+  - --device=dri
+  - --device=input
+  - --device-if=all:!has-input-device
   - --filesystem=xdg-pictures/veloren:create
   - --share=ipc
   - --share=network
@@ -27,14 +25,13 @@ modules:
       - '*'
     sources:
       - type: archive
-        only-arches: [x86_64]
         url: https://static.rust-lang.org/dist/2025-09-08/rust-nightly-x86_64-unknown-linux-gnu.tar.xz
         sha256: 9aa21da7a176371cb344886f511e743e6355d0653381331c5d0767a9035b8d1f
-
+        only-arches: [x86_64]
       - type: archive
-        only-arches: [aarch64]
         url: https://static.rust-lang.org/dist/2025-09-08/rust-nightly-aarch64-unknown-linux-gnu.tar.xz
         sha256: f19b4221c0cb2e237780beef4b3cf89314b27d45ae0a77709a408ddc7aa2c12d
+        only-arches: [aarch64]
 
   - name: veloren
     build-options:
