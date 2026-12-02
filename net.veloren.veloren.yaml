@@ -78,7 +78,7 @@ modules:
       # LLVM ERROR: out of memory on ARM
       - type: shell
         only-arches:
-          - arm
+          - aarch64
         commands:
           - sed -i "/lto = true/d" Cargo.toml
       - generated-sources.json
